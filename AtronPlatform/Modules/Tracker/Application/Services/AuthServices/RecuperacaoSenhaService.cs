@@ -50,7 +50,7 @@ namespace Application.Services.AuthServices
             var dados = new DadosTemporarios
             {
                 UsuarioCodigo = usuario.Codigo,
-                Email = usuario.Email,
+                Email = usuario.Email,               
                 Token = await identityRepository.GerarTokenRecuperacaoSenhaAsync(usuario.Codigo),
                 DataAlteracaoSenha = DateTime.UtcNow
             };
@@ -65,6 +65,7 @@ namespace Application.Services.AuthServices
             {
                 Link = link,
                 Email = usuario.Email,
+                Destinatario = usuario.Email,
                 UsuarioNome = usuario.Nome,
                 Validade = ValidadeEmHoras
             };
