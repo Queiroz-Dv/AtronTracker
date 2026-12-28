@@ -1,6 +1,5 @@
-using Domain.Interfaces.Identity;
+﻿using Domain.Interfaces.Identity;
 using Application.Interfaces.Services;
-using Application.UseCases.UsuarioCases;
 using Domain.Interfaces.UsuarioInterfaces;
 using Shared.Application.Interfaces.Service;
 using Shared.Application.Resources;
@@ -47,6 +46,7 @@ namespace Application.UseCases.UsuarioCases
                 var parametroEmailDto = new ParametrosEmailDTO()
                 {
                     Email = emailNovo,
+                    Destinatario = emailNovo,
                     UsuarioNome = usuario.Nome,
                     Link = link,
                 };
@@ -68,5 +68,3 @@ namespace Application.UseCases.UsuarioCases
         }
     }
 }
-
-

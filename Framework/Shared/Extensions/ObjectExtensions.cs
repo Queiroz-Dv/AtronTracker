@@ -15,6 +15,11 @@ namespace Shared.Extensions
             return !entity.IsNullable();
         }
 
+        public static bool IsNotNullOrEmpty(this string value)
+        {
+            return !string.IsNullOrEmpty(value);
+        }
+
         public static bool IsEquals(this object first, object second)
         {
             if (first == null && second == null) return true;

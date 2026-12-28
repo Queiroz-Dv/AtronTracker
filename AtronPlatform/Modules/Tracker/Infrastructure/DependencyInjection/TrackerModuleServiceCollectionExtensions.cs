@@ -1,4 +1,3 @@
-using Application.DTO;
 using Application.DTO.Request;
 using Application.EmailCompositor.Compositores;
 using Application.Interfaces.ApplicationInterfaces;
@@ -13,6 +12,7 @@ using Application.Services.EntitiesServices.Tarefas;
 using Application.UseCases.CargoCases;
 using Application.UseCases.DepartamentoCases;
 using Application.UseCases.EmailCases;
+using Application.UseCases.ModuloCases;
 using Application.UseCases.PerfilDeAcessoCases;
 using Application.UseCases.PlanejamentoCustoCases;
 using Application.UseCases.TarefaCases;
@@ -30,14 +30,12 @@ using Infrastructure.Identity;
 using Infrastructure.Repositories;
 using Infrastructure.Repositories.ApplicationRepositories;
 using Infrastructure.Repositories.Identity;
-using Microsoft.AspNetCore.DataProtection;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Shared.Application.DTOS.Auth;
+using Shared.Application.Interfaces;
 using Shared.Application.Interfaces.Service;
-using Shared.Domain.Entities.Identity;
 using Shared.Infrastructure.Configuration;
 
 namespace Infrastructure.DependencyInjection
@@ -53,11 +51,11 @@ namespace Infrastructure.DependencyInjection
             var database = DatabaseProviderResolver.Resolve(configuration);
             var migrationsAssembly = typeof(AtronDbContext).Assembly.GetName().Name!;
 
-            services.AddDbContext<AtronDbContext>(options =>            
+            services.AddDbContext<AtronDbContext>(options =>
             options.UseConfiguredDatabase(database, migrationsAssembly)
             );
 
-            services.AddScoped<Shared.Application.Interfaces.IUnitOfWork, Infrastructure.Repositories.UnitOfWork>();
+            services.AddScoped<IUnitOfWork, UnitOfWork>();
 
             services.AddTrackerSharedAdapters();
             services.AddTrackerMappings();
@@ -84,7 +82,7 @@ namespace Infrastructure.DependencyInjection
         {
             services.AddScoped<ICacheUsuarioService, CacheUsuarioService>();
             services.AddScoped<IDadosComplementaresDoUsuarioService, DadosComplementaresDoUsuarioService>();
-            
+
             services.AddScoped<IUsuarioIdentityRepository, UserIdentityRepository>();
             services.AddScoped<IRefreshTokenUnicidadeService, RefreshTokenUnicidadeService>();
         }
@@ -134,7 +132,7 @@ namespace Infrastructure.DependencyInjection
             services.AddScoped<AprovadorObtencaoTarefaService>();
             services.AddScoped<ITarefaEmailCompositor, TarefaEmailCompositor>();
             services.AddScoped<ITarefaNotificacaoService, TarefaNotificacaoService>();
-            services.AddScoped<Application.Services.EntitiesServices.Tarefas.TarefaPreparacaoService>();
+            services.AddScoped<TarefaPreparacaoService>();
 
             services.AddScoped<AssumirTarefaCase>();
             services.AddScoped<AtualizarTarefaCase>();
@@ -154,6 +152,7 @@ namespace Infrastructure.DependencyInjection
             services.AddScoped<RegistrarObtencaoTarefaMovimentacaoCase>();
             services.AddScoped<RegistrarSolicitacaoTarefaMovimentacaoCase>();
             services.AddScoped<SolicitarTarefaCase>();
+            services.AddScoped<TarefaConfiguracoesCase>();
             services.AddScoped<TarefaNotificacaoInternaCase>();
 
         }
@@ -165,7 +164,7 @@ namespace Infrastructure.DependencyInjection
             services.AddScoped<AtualizarCredenciaisUsuarioCase>();
             services.AddScoped<AuditoriaUsuarioCase>();
             services.AddScoped<CriarUsuarioCase>();
-            services.AddScoped<Application.UseCases.UsuarioCases.ObterTodosUsuariosCase>();
+            services.AddScoped<ObterTodosUsuariosCase>();
             services.AddScoped<AtualizarUsuarioCase>();
             services.AddScoped<EnviarEmailPrimeiroAcessoCase>();
             services.AddScoped<ProcessarEnvioEmailConfirmacaoCase>();
@@ -239,7 +238,7 @@ namespace Infrastructure.DependencyInjection
         private static void ConfigureModuloServices(IServiceCollection services)
         {
             services.AddScoped<IModuloRepository, ModuloRepository>();
-            services.AddScoped<Application.UseCases.ModuloCases.ObterModuloCase>();
+            services.AddScoped<ObterModuloCase>();
         }
 
         private static void ConfigurePerfilDeAcessoServices(IServiceCollection services)
@@ -251,7 +250,7 @@ namespace Infrastructure.DependencyInjection
             services.AddScoped<ObterPerfisUsuarioCase>();
             services.AddScoped<RemoverPerfilDeAcessoCase>();
             services.AddScoped<IPerfilDeAcessoCacheInvalidator, PerfilDeAcessoCacheInvalidator>();
-            services.AddScoped<Application.Services.EntitiesServices.PerfisDeAcesso.PerfilDeAcessoPreparacaoService>();
+            services.AddScoped<PerfilDeAcessoPreparacaoService>();
             services.AddScoped<RelacionarPerfilUsuarioCase>();
         }
     }
