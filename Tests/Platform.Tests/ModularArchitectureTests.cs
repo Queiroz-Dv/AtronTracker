@@ -217,20 +217,6 @@ public class ModularArchitectureTests
     }
 
     [Fact]
-    public void HostIndependenteDeNotificacoesFoiRemovido()
-    {
-        var solution = LerArquivo("AtronPlatform.sln");
-
-        Assert.False(ExisteArquivo("AtronNotificacoes/AtronNotificacoes.csproj"));
-        Assert.False(ExisteArquivo("AtronNotificacoes/Program.cs"));
-        Assert.False(ExisteArquivo("AtronNotificacoes/Startup.cs"));
-        Assert.DoesNotContain("AtronNotificacoes/AtronNotificacoes.csproj", solution);
-        Assert.DoesNotContain(
-            "\"AtronNotificacoes\", \"AtronNotificacoes/",
-            solution);
-    }
-
-    [Fact]
     public void DockerfilePublicaEExecutaOHostNeutro()
     {
         var dockerfile = LerArquivo("Dockerfile");

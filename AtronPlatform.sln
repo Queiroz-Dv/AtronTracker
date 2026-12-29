@@ -1,4 +1,3 @@
-
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 18
 VisualStudioVersion = 18.8.12009.203
@@ -33,7 +32,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Shared.Tests", "Tests\Share
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Notificacoes.Tests", "Tests\Notificacoes.Tests\Notificacoes.Tests.csproj", "{C979A7EC-57A9-4C83-8B1F-1C551E506651}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AtronNotificacoes.Core", "Framework\AtronNotificacoes\AtronNotificacoes.Core.csproj", "{B4102C22-9F8A-43F1-B545-D1E7373032EF}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AtronNotificacoes", "Framework\AtronNotificacoes\AtronNotificacoes.csproj", "{B4102C22-9F8A-43F1-B545-D1E7373032EF}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "AtronPlatform", "AtronPlatform", "{92AFBEB8-FA4E-4789-8B7C-AD59DF63406E}"
 EndProject

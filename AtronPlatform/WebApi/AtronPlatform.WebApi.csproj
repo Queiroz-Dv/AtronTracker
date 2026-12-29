@@ -16,7 +16,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\Framework\AtronNotificacoes\AtronNotificacoes.Core.csproj" />
+    <ProjectReference Include="..\..\Framework\AtronNotificacoes\AtronNotificacoes.csproj" />
     <ProjectReference Include="..\..\Framework\Shared\Shared.csproj" />
     <ProjectReference Include="..\Modules\Tracker\Infrastructure\AtronTracker.Infrastructure.csproj" />
     <ProjectReference Include="..\Modules\Stock\Application\AtronStock.Application.csproj" />

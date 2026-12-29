@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net9.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
@@ -23,26 +23,5 @@
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <ProjectReference Include="..\Shared\Shared.csproj" />
   </ItemGroup>
-
-  <ItemGroup>
-    <Compile Remove="**\bin\**\*.cs" />
-    <Compile Remove="**\obj\**\*.cs" />
-    <Compile Remove="Application\obj\**" />
-    <Compile Remove="Contracts\obj\**" />
-    <Compile Remove="Domain\obj\**" />
-    <Compile Remove="Infrastructure\obj\**" />
-    <EmbeddedResource Remove="Application\obj\**" />
-    <EmbeddedResource Remove="Contracts\obj\**" />
-    <EmbeddedResource Remove="Domain\obj\**" />
-    <EmbeddedResource Remove="Infrastructure\obj\**" />
-    <None Remove="Application\obj\**" />
-    <None Remove="Contracts\obj\**" />
-    <None Remove="Domain\obj\**" />
-    <None Remove="Infrastructure\obj\**" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="Client\" />
-  </ItemGroup>
+	
 </Project>
-
